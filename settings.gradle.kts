@@ -24,3 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "GeoStudy"
 include(":app")
+include(":domain")
+include(":data")
+include(":presentation")

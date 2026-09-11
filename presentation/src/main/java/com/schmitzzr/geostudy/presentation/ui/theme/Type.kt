@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.ui.theme
+package com.schmitzzr.geostudy.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

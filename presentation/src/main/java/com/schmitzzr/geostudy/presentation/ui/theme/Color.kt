@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.ui.theme
+package com.schmitzzr.geostudy.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
