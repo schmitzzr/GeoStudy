@@ -1,0 +1,17 @@
+package com.schmitzzr.geostudy.domain
+
+import kotlinx.coroutines.flow.Flow
+
+interface CountryRepository {
+    /** Source of truth for the UI. Emits cached countries; updates after sync. */
+    fun observeCountries() : Flow<List<Country>>
+
+    /** Pull from network into Room.  Safe to call when offline (should fail softly). */
+    suspend fun syncCountries() : Result<Unit>
+
+    /** Optional helpers for quizzes / detail. */
+    fun observeCountry(code: String) : Flow<Country?>
+
+    /** App-start entry point: empty -> sync now; stale -> sync without blocking reads. */
+    suspend fun refreshIfNeeded()
+}
