@@ -1,0 +1,66 @@
+package com.schmitzzr.geostudy.data
+
+import com.schmitzzr.geostudy.data.local.CountryDao
+import com.schmitzzr.geostudy.data.local.SyncMetaDao
+import com.schmitzzr.geostudy.data.local.SyncMetaEntity
+import com.schmitzzr.geostudy.data.local.toDomain
+import com.schmitzzr.geostudy.data.local.toEntity
+import com.schmitzzr.geostudy.data.remote.RestCountriesApi
+import com.schmitzzr.geostudy.data.remote.toDomain
+import com.schmitzzr.geostudy.domain.Country
+import com.schmitzzr.geostudy.domain.CountryRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlin.time.Duration.Companion.days
+
+class CountryRepositoryImpl(
+    private val api: RestCountriesApi,
+    private val countryDao: CountryDao,
+    private val syncMetaDao: SyncMetaDao
+) : CountryRepository {
+
+    private val staleAfterMs = 7.days.inWholeMilliseconds
+
+    override fun observeCountries(): Flow<List<Country>> =
+        countryDao.observeAllCountries().map { rows -> rows.map { it.toDomain() } }
+
+    override fun observeCountry(code: String): Flow<Country?> =
+        countryDao.observeCountryByCode(code = code).map { it?.toDomain() }
+
+    override suspend fun refreshIfNeeded() {
+        val count = countryDao.countCountries()
+        val lastSync = syncMetaDao.getCountriesSyncedAt()
+        val now = System.currentTimeMillis()
+        val isStale = lastSync == null || now - lastSync > staleAfterMs
+
+        when {
+            count == 0 -> syncCountries()
+            isStale -> syncCountries()
+            else -> Unit
+        }
+    }
+
+    override suspend fun syncCountries(): Result<Unit> = runCatching {
+        val allCountries = mutableListOf<Country>()
+        var offset = 0
+        val limit = 100
+
+        while (true) {
+            val response = api.getCountries(limit = limit, offset = offset)
+            val page = response.data?.objects.orEmpty().mapNotNull {
+                it.toDomain()
+            }
+            allCountries += page
+            //if (response.meta?.more != true || page.isEmpty()) break
+            if (page.size < limit) break
+            offset += limit
+        }
+
+        countryDao.deleteAllCountries()
+        countryDao.upsertAllCountries(allCountries.map { it.toEntity() })
+
+        syncMetaDao.upsert(
+            meta = SyncMetaEntity(countriesSyncedAtEpochMs = System.currentTimeMillis())
+        )
+    }
+}

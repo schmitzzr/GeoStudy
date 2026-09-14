@@ -25,6 +25,10 @@ android {
 
 dependencies {
     implementation(project(":domain"))
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)          // viewModel { } DSL
+    implementation(libs.koin.androidx.compose) // koinViewModel()
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
