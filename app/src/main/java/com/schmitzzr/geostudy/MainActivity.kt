@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.schmitzzr.geostudy.data.CountryRepositoryImpl
-import com.schmitzzr.geostudy.presentation.GeoStudyApp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import com.schmitzzr.geostudy.presentation.navigation.GeoStudyNavHost
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 
 class MainActivity : ComponentActivity() {
@@ -14,7 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GeoStudyTheme {
-                GeoStudyApp()
+                GeoStudyNavHost()
             }
         }
     }
