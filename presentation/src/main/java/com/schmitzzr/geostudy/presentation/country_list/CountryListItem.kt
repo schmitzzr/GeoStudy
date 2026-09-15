@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.schmitzzr.geostudy.presentation.common.CountryUi
+import com.schmitzzr.geostudy.presentation.common.components.FlagImage
 
 @Composable
 fun CountryListItem(
@@ -31,8 +32,8 @@ fun CountryListItem(
             }
             .padding(10.dp)
     ) {
-        AsyncImage(
-            model = country.flagImgUrl,
+        FlagImage(
+            url = country.flagImgUrl,
             contentDescription = "Flag of ${country.name}",
             modifier = Modifier.size(40.dp)
         )

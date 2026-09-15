@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.schmitzzr.geostudy.presentation.common.CountryUi
+import com.schmitzzr.geostudy.presentation.common.components.FlagImage
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 import com.schmitzzr.geostudy.presentation.util.toFormattedNumber
@@ -36,10 +37,9 @@ fun CountryDetailScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp),
             modifier = modifier.padding(paddingValues).fillMaxSize()
         ) {
-            AsyncImage(
-                model = country.flagImgUrl,
-                contentDescription = "Flag of ${country.name}",
-                onError = { Log.e("FlagImage", "failed ${country.flagImgUrl}", it.result.throwable)}
+            FlagImage(
+                url = country.flagImgUrl,
+                contentDescription = "Flag of ${country.name}"
             )
             Text(
                 text = country.name,

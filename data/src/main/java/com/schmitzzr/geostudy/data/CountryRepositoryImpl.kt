@@ -9,6 +9,7 @@ import com.schmitzzr.geostudy.data.remote.RestCountriesApi
 import com.schmitzzr.geostudy.data.remote.toDomain
 import com.schmitzzr.geostudy.domain.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
+import com.schmitzzr.geostudy.domain.FlagImagePreloader
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlin.time.Duration.Companion.days
@@ -16,7 +17,8 @@ import kotlin.time.Duration.Companion.days
 class CountryRepositoryImpl(
     private val api: RestCountriesApi,
     private val countryDao: CountryDao,
-    private val syncMetaDao: SyncMetaDao
+    private val syncMetaDao: SyncMetaDao,
+    private val flagImagePreloader: FlagImagePreloader
 ) : CountryRepository {
 
     private val staleAfterMs = 7.days.inWholeMilliseconds
@@ -36,7 +38,7 @@ class CountryRepositoryImpl(
         when {
             count == 0 -> syncCountries()
             isStale -> syncCountries()
-            else -> Unit
+            else -> flagImagePreloader.preload(countryDao.getAllFlagUrls())
         }
     }
 
@@ -62,5 +64,7 @@ class CountryRepositoryImpl(
         syncMetaDao.upsert(
             meta = SyncMetaEntity(countriesSyncedAtEpochMs = System.currentTimeMillis())
         )
+
+        flagImagePreloader.preload(allCountries.map { it.flagImgUrl })
     }
 }
