@@ -22,4 +22,7 @@ interface CountryDao {
 
     @Query("DELETE FROM countries")
     suspend fun deleteAllCountries()
+
+    @Query("SELECT flagImgUrl FROM countries")
+    suspend fun getAllFlagUrls(): List<String>
 }

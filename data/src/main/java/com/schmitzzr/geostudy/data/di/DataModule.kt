@@ -2,9 +2,11 @@ package com.schmitzzr.geostudy.data.di
 
 import androidx.room.Room
 import com.schmitzzr.geostudy.data.CountryRepositoryImpl
+import com.schmitzzr.geostudy.data.local.CoilFlagImagePreloader
 import com.schmitzzr.geostudy.data.local.GeoStudyDatabase
 import com.schmitzzr.geostudy.data.remote.createRestCountriesApi
 import com.schmitzzr.geostudy.domain.CountryRepository
+import com.schmitzzr.geostudy.domain.FlagImagePreloader
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -21,6 +23,10 @@ val dataModule = module {
 
     single { get<GeoStudyDatabase>().syncMetaDao() }
 
+    single<FlagImagePreloader> {
+        CoilFlagImagePreloader(context = androidContext())
+    }
+
     single {
         // API key provided from :app (see appModule)
         createRestCountriesApi(apiKey = get(
@@ -32,7 +38,8 @@ val dataModule = module {
         CountryRepositoryImpl(
             api = get(),
             countryDao = get(),
-            syncMetaDao = get()
+            syncMetaDao = get(),
+            flagImagePreloader = get()
         )
     }
 }

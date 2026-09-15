@@ -49,6 +49,7 @@ fun GeoStudyNavHost(
                     navController.navigate(CountryDetailRoute(code))
                 },
                 onBackClick = { navController.popBackStack() },
+                onRefresh = { viewModel.refresh() },
                 modifier = modifier
             )
         }

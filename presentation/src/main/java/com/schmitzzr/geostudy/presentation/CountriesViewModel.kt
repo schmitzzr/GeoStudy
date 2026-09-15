@@ -30,9 +30,7 @@ class CountriesViewModel(
         }
     }
 
-    fun refresh() {
-        viewModelScope.launch {
-            repository.syncCountries()
-        }
+    suspend fun refresh() {
+        repository.syncCountries()
     }
 }
