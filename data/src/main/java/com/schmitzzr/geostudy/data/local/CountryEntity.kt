@@ -10,4 +10,5 @@ data class CountryEntity(
     val capital: String,
     val population: Long,
     val flagImgUrl: String,
+    val isoStatusOfficial: Boolean,
 )
