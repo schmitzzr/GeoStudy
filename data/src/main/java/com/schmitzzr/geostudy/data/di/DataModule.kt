@@ -13,10 +13,12 @@ import org.koin.dsl.module
 val dataModule = module {
     single {
         Room.databaseBuilder(
-            androidContext(),
-            GeoStudyDatabase::class.java,
-            "geo_study_database"
-        ).build()
+                androidContext(),
+                GeoStudyDatabase::class.java,
+                "geo_study_database"
+            )
+            .fallbackToDestructiveMigration(true)
+            .build()
     }
 
     single { get<GeoStudyDatabase>().countryDao() }

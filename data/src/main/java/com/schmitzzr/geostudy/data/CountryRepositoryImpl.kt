@@ -1,5 +1,6 @@
 package com.schmitzzr.geostudy.data
 
+import com.schmitzzr.geostudy.data.appconst.ExcludedCountryCodes
 import com.schmitzzr.geostudy.data.local.CountryDao
 import com.schmitzzr.geostudy.data.local.SyncMetaDao
 import com.schmitzzr.geostudy.data.local.SyncMetaEntity
@@ -49,12 +50,12 @@ class CountryRepositoryImpl(
 
         while (true) {
             val response = api.getCountries(limit = limit, offset = offset)
-            val page = response.data?.objects.orEmpty().mapNotNull {
-                it.toDomain()
-            }
-            allCountries += page
+            val objects = response.data?.objects.orEmpty()
+            allCountries += objects
+                .mapNotNull { it.toDomain() }
+                .filterNot { it.code in ExcludedCountryCodes.reusesParentFlag }
             //if (response.meta?.more != true || page.isEmpty()) break
-            if (page.size < limit) break
+            if (objects.size < limit) break
             offset += limit
         }
 

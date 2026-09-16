@@ -7,7 +7,8 @@ fun CountryEntity.toDomain() = Country(
     name = name,
     capital = capital,
     population = population,
-    flagImgUrl = flagImgUrl
+    flagImgUrl = flagImgUrl,
+    isoStatusOfficial = isoStatusOfficial
 )
 
 fun Country.toEntity() = CountryEntity(
@@ -15,5 +16,6 @@ fun Country.toEntity() = CountryEntity(
     name = name,
     capital = capital,
     population = population,
-    flagImgUrl = flagImgUrl
+    flagImgUrl = flagImgUrl,
+    isoStatusOfficial = isoStatusOfficial
 )

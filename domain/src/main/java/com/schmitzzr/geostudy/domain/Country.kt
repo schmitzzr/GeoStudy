@@ -8,6 +8,7 @@ package com.schmitzzr.geostudy.domain
  * @property capital The primary capital city of the country.
  * @property population The population of the country.
  * @property flagImgUrl The URL of the flag image of the country.
+ * @property isoStatusOfficial Whether the country is an official member of the ISO 3166-1 standard.
  */
 data class Country(
     val code: String,
@@ -15,4 +16,5 @@ data class Country(
     val capital: String,
     val population: Long,
     val flagImgUrl: String,
+    val isoStatusOfficial: Boolean,
 )

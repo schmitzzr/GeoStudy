@@ -22,6 +22,7 @@ fun CountryUi.toDomain() : Country {
         name = name,
         capital = capital,
         population = population,
-        flagImgUrl = flagImgUrl
+        flagImgUrl = flagImgUrl,
+        isoStatusOfficial = true
     )
 }

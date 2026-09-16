@@ -29,6 +29,7 @@ data class CountryDto(
     val capitals: List<CapitalDto> = emptyList(),
     val population: Long? = null,
     val flag: FlagDto? = null,
+    val classification: ClassificationDto? = null
 )
 
 @Serializable
@@ -46,4 +47,10 @@ data class CapitalDto(val name: String? = null)
 @Serializable
 data class FlagDto(
     @SerialName("url_png") val urlPng: String? = null,
+)
+
+@Serializable
+data class ClassificationDto(
+    @SerialName("iso_status") val isoStatus: String? = null,
+    val sovereign: Boolean? = null
 )

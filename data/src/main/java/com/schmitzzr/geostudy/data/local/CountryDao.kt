@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CountryDao {
 
-    @Query("SELECT * FROM countries ORDER BY name ASC")
+    @Query("SELECT * FROM countries WHERE isoStatusOfficial = 1 ORDER BY name ASC")
     fun observeAllCountries(): Flow<List<CountryEntity>>
 
     @Query("SELECT * FROM countries WHERE code = :code LIMIT 1")
