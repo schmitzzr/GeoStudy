@@ -19,13 +19,15 @@ class FlagStudyViewModel(
 
     private val order = MutableStateFlow<List<String>>(emptyList())
     private val isFlipped = MutableStateFlow(false)
+    private val isDialogOpen = MutableStateFlow(false)
 
     val state: StateFlow<FlagStudyState> = combine(
         repository.observeCountries(),
         repository.observeKnownCodes(),
         order,
-        isFlipped
-    ) { countries, knownCodes, order, flipped ->
+        isFlipped,
+        isDialogOpen
+    ) { countries, knownCodes, order, flipped, isDialogOpen ->
         val byCode = countries.associateBy { it.code }
 
         val current = order
@@ -39,7 +41,8 @@ class FlagStudyViewModel(
             currentCountry = current?.toCountryUi(),
             isFlipped = flipped,
             knownCount = countries.count { it.code in knownCodes },
-            totalCount = countries.size
+            totalCount = countries.size,
+            isDialogOpen = isDialogOpen
         )
     }.stateIn(
         scope = viewModelScope,
@@ -70,14 +73,22 @@ class FlagStudyViewModel(
             }
             is FlagStudyAction.OnNext -> {
                 val code = state.value.currentCountry?.code ?: return
-                order.update { list -> list.filterNot { it == code } + code }
                 isFlipped.value = false
+                order.update { list -> list.filterNot { it == code } + code }
             }
-            is FlagStudyAction.OnResetProgress -> {
+            is FlagStudyAction.OnConfirmResetDialog -> {
                 viewModelScope.launch {
                     repository.clearKnownFlags()
                     order.value = order.value.shuffled()
                 }
+                isFlipped.value = false
+                isDialogOpen.value = false
+            }
+            is FlagStudyAction.OnDismissResetDialog -> {
+                isDialogOpen.value = false
+            }
+            is FlagStudyAction.OnResetProgress -> {
+                isDialogOpen.value = true
             }
             else -> Unit
         }
