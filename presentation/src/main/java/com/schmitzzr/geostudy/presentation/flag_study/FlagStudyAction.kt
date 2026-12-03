@@ -4,8 +4,10 @@ import com.schmitzzr.geostudy.presentation.common.CountryUi
 
 interface FlagStudyAction {
     data object OnExit : FlagStudyAction
-    data class OnClickCard(val country: CountryUi) : FlagStudyAction
+    data object OnClickCard : FlagStudyAction
     data object OnNext : FlagStudyAction
     data object OnMarkKnown : FlagStudyAction
-    data object OnResetProgress: FlagStudyAction
+    data object OnResetProgress : FlagStudyAction
+    data object OnConfirmResetDialog : FlagStudyAction
+    data object OnDismissResetDialog : FlagStudyAction
 }

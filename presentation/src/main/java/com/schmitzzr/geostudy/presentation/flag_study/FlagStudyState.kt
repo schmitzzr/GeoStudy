@@ -6,6 +6,7 @@ data class FlagStudyState(
     val isLoading: Boolean = true,
     val currentCountry: CountryUi? = null,
     val isFlipped: Boolean = false,
+    val isDialogOpen: Boolean = false,
     val knownCount: Int = 0,
     val totalCount: Int = 0
 ) {
