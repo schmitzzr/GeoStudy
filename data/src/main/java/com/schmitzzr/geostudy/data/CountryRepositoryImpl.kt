@@ -2,6 +2,8 @@ package com.schmitzzr.geostudy.data
 
 import com.schmitzzr.geostudy.data.appconst.ExcludedCountryCodes
 import com.schmitzzr.geostudy.data.local.CountryDao
+import com.schmitzzr.geostudy.data.local.KnownFlagDao
+import com.schmitzzr.geostudy.data.local.KnownFlagEntity
 import com.schmitzzr.geostudy.data.local.SyncMetaDao
 import com.schmitzzr.geostudy.data.local.SyncMetaEntity
 import com.schmitzzr.geostudy.data.local.toDomain
@@ -19,6 +21,7 @@ class CountryRepositoryImpl(
     private val api: RestCountriesApi,
     private val countryDao: CountryDao,
     private val syncMetaDao: SyncMetaDao,
+    private val knownFlagDao: KnownFlagDao,
     private val flagImagePreloader: FlagImagePreloader
 ) : CountryRepository {
 
@@ -29,6 +32,18 @@ class CountryRepositoryImpl(
 
     override fun observeCountry(code: String): Flow<Country?> =
         countryDao.observeCountryByCode(code = code).map { it?.toDomain() }
+
+    override fun observeKnownCodes(): Flow<Set<String>> =
+        knownFlagDao.observeKnownCodes().map { it.toSet() }
+
+    override suspend fun setFlagKnown(code: String, known: Boolean) {
+        if (known) knownFlagDao.upsertKnown(entity = KnownFlagEntity(countryCode = code))
+        else knownFlagDao.deleteKnown(countryCode = code)
+    }
+
+    override suspend fun clearKnownFlags() {
+        knownFlagDao.deleteAllKnown()
+    }
 
     override suspend fun refreshIfNeeded() {
         val count = countryDao.countCountries()

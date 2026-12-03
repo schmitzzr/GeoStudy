@@ -14,4 +14,13 @@ interface CountryRepository {
 
     /** App-start entry point: empty -> sync now; stale -> sync without blocking reads. */
     suspend fun refreshIfNeeded()
+
+    /** Check which countries are known. */
+    fun observeKnownCodes(): Flow<Set<String>>
+
+    /** Set a country as known or unknown. */
+    suspend fun setFlagKnown(code: String, known: Boolean)
+
+    /** Resets progress on known flags. */
+    suspend fun clearKnownFlags()
 }

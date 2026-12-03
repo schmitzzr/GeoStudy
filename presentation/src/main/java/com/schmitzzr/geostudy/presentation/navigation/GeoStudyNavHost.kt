@@ -12,7 +12,7 @@ import com.schmitzzr.geostudy.presentation.CountriesViewModel
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.country_detail.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
-import com.schmitzzr.geostudy.presentation.flag.FlagScreen
+import com.schmitzzr.geostudy.presentation.flag_study.FlagStudyScreen
 import com.schmitzzr.geostudy.presentation.title.TitleScreen
 import org.koin.androidx.compose.koinViewModel
 
@@ -38,7 +38,8 @@ fun GeoStudyNavHost(
             )
         }
         composable<CountryFlagsRoute> {
-            FlagScreen(
+            FlagStudyScreen(
+                onBack = { navController.popBackStack() },
                 modifier = modifier
             )
         }

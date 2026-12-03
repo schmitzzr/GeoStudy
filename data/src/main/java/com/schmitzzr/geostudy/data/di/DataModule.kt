@@ -25,6 +25,8 @@ val dataModule = module {
 
     single { get<GeoStudyDatabase>().syncMetaDao() }
 
+    single { get<GeoStudyDatabase>().knownFlagDao() }
+
     single<FlagImagePreloader> {
         CoilFlagImagePreloader(context = androidContext())
     }
@@ -41,6 +43,7 @@ val dataModule = module {
             api = get(),
             countryDao = get(),
             syncMetaDao = get(),
+            knownFlagDao = get(),
             flagImagePreloader = get()
         )
     }
