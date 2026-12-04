@@ -12,6 +12,10 @@ fun CountryDto.toDomain(): Country? {
         capital = capitals.firstOrNull()?.name.orEmpty(),
         population = population ?: 0L,
         flagImgUrl = flag?.urlPng.orEmpty(),
-        isoStatusOfficial = classification?.isoStatus == "official"
+        isoStatusOfficial = classification?.isoStatus == "official",
+        region = region,
+        subregion = subregion,
+        continents = continents,
+        sovereign = classification?.sovereign ?: false
     )
 }

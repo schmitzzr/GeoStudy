@@ -12,7 +12,10 @@ fun Country?.toCountryUi() : CountryUi {
         name = name,
         capital = capital,
         population = population,
-        flagImgUrl = flagImgUrl
+        flagImgUrl = flagImgUrl,
+        region = region,
+        subregion = subregion,
+        continents = continents
     )
 }
 
@@ -23,6 +26,10 @@ fun CountryUi.toDomain() : Country {
         capital = capital,
         population = population,
         flagImgUrl = flagImgUrl,
-        isoStatusOfficial = true
+        isoStatusOfficial = true,
+        region = region,
+        subregion = subregion,
+        continents = continents,
+        sovereign = true
     )
 }
