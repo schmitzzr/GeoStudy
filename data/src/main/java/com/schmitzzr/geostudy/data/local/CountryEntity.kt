@@ -11,4 +11,8 @@ data class CountryEntity(
     val population: Long,
     val flagImgUrl: String,
     val isoStatusOfficial: Boolean,
+    val region: String,
+    val subregion: String,
+    val continents: String,
+    val sovereign: Boolean,
 )

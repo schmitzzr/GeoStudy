@@ -17,4 +17,8 @@ data class Country(
     val population: Long,
     val flagImgUrl: String,
     val isoStatusOfficial: Boolean,
+    val region: String,
+    val subregion: String,
+    val continents: List<String>,
+    val sovereign: Boolean,
 )

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,7 +45,8 @@ fun CountryDetailScreen(
             Text(
                 text = country.name,
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
             )
             CountryDetailItem(
                 title = "Population",
@@ -53,6 +55,18 @@ fun CountryDetailScreen(
             CountryDetailItem(
                 title = "Capital",
                 description = country.capital
+            )
+            CountryDetailItem(
+                title = "Region",
+                description = country.region
+            )
+            CountryDetailItem(
+                title = "Subregion",
+                description = country.subregion
+            )
+            CountryDetailItem(
+                title = "Continent(s)",
+                description = country.continents.joinToString(", ")
             )
         }
     }
@@ -90,7 +104,11 @@ private fun CountryDetailScreenPreview() {
                 code = "US",
                 name = "United States",
                 capital = "Washington, D.C.",
-                population = 3310
+                population = 3310,
+                flagImgUrl = "https://flagcdn.com/w320/us.png",
+                region = "Americas",
+                subregion = "Northern America",
+                continents = listOf("North America")
             ),
             onBackClick = {}
         )

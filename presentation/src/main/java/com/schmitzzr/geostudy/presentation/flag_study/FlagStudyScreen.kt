@@ -95,7 +95,7 @@ fun FlagStudyScreenInternal(
                         onFlip = { onAction(FlagStudyAction.OnClickCard) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(400.dp)
+                            .height(300.dp)
                     )
                 }
                 Spacer(

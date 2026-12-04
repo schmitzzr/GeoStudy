@@ -29,7 +29,10 @@ data class CountryDto(
     val capitals: List<CapitalDto> = emptyList(),
     val population: Long? = null,
     val flag: FlagDto? = null,
-    val classification: ClassificationDto? = null
+    val classification: ClassificationDto? = null,
+    val region: String = "",
+    val subregion: String = "",
+    val continents: List<String> = emptyList()
 )
 
 @Serializable

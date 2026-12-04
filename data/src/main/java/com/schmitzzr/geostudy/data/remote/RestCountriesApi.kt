@@ -9,6 +9,6 @@ interface RestCountriesApi {
         @Query("limit") limit: Int = 100,
         @Query("offset") offset: Int = 0,
         @Query("response_fields") responseFields: String =
-            "names,codes,capitals,population,flag,classification"
+            "names,codes,capitals,population,flag,classification,region,subregion,continents"
     ): CountriesResponseDto
 }

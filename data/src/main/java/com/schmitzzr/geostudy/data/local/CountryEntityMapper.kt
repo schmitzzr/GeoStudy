@@ -8,7 +8,11 @@ fun CountryEntity.toDomain() = Country(
     capital = capital,
     population = population,
     flagImgUrl = flagImgUrl,
-    isoStatusOfficial = isoStatusOfficial
+    isoStatusOfficial = isoStatusOfficial,
+    region = region,
+    subregion = subregion,
+    continents = continents.split(","),
+    sovereign = sovereign
 )
 
 fun Country.toEntity() = CountryEntity(
@@ -17,5 +21,9 @@ fun Country.toEntity() = CountryEntity(
     capital = capital,
     population = population,
     flagImgUrl = flagImgUrl,
-    isoStatusOfficial = isoStatusOfficial
+    isoStatusOfficial = isoStatusOfficial,
+    region = region,
+    subregion = subregion,
+    continents = continents.joinToString(","),
+    sovereign = sovereign
 )
