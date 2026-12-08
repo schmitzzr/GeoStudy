@@ -45,12 +45,10 @@ fun GeoStudyNavHost(
         }
         composable<CountryListRoute> {
             CountryListScreen(
-                countries = countries,
                 onCountryClick = { code ->
                     navController.navigate(CountryDetailRoute(code))
                 },
                 onBackClick = { navController.popBackStack() },
-                onRefresh = { viewModel.refresh() },
                 modifier = modifier
             )
         }
