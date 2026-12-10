@@ -16,3 +16,6 @@ data class CountryFlagsRoute(val regions: String)
 
 @Serializable
 object FlagRegionSelectRoute
+
+@Serializable
+object SettingsRoute

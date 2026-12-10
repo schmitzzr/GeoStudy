@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reset_all_progress">Reset all progress?</string>
+    <string name="reset_region_progress_subtitle">This will unmark all known flags in your selected region(s) and reshuffle them.</string>
+    <string name="reset_all_progress_subtitle">This will unmark all known flags.</string>
+</resources>

@@ -13,7 +13,9 @@ import com.schmitzzr.geostudy.data.remote.toDomain
 import com.schmitzzr.geostudy.domain.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.domain.FlagImagePreloader
+import com.schmitzzr.geostudy.domain.StudyPreferences
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlin.time.Duration.Companion.days
 
@@ -22,13 +24,20 @@ class CountryRepositoryImpl(
     private val countryDao: CountryDao,
     private val syncMetaDao: SyncMetaDao,
     private val knownFlagDao: KnownFlagDao,
-    private val flagImagePreloader: FlagImagePreloader
+    private val flagImagePreloader: FlagImagePreloader,
+    private val studyPreferences: StudyPreferences
 ) : CountryRepository {
 
     private val staleAfterMs = 7.days.inWholeMilliseconds
 
     override fun observeCountries(): Flow<List<Country>> =
-        countryDao.observeAllCountries().map { rows -> rows.map { it.toDomain() } }
+        combine(
+            countryDao.observeAllCountries(),
+            studyPreferences.sovereignOnly
+        ) { rows, sovereignOnly ->
+            rows.map { it.toDomain() }
+                .filter { country -> !sovereignOnly || country.sovereign }
+        }
 
     override fun observeCountry(code: String): Flow<Country?> =
         countryDao.observeCountryByCode(code = code).map { it?.toDomain() }

@@ -3,7 +3,9 @@ package com.schmitzzr.geostudy.presentation.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -14,6 +16,7 @@ import com.schmitzzr.geostudy.presentation.country_detail.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
 import com.schmitzzr.geostudy.presentation.flag_region.FlagRegionSelectScreen
 import com.schmitzzr.geostudy.presentation.flag_study.FlagStudyScreen
+import com.schmitzzr.geostudy.presentation.settings.SettingsScreen
 import com.schmitzzr.geostudy.presentation.title.TitleScreen
 import org.koin.androidx.compose.koinViewModel
 
@@ -25,6 +28,12 @@ fun GeoStudyNavHost(
     val navController = rememberNavController()
     val countries by viewModel.countries.collectAsStateWithLifecycle()
 
+    val popBack: (NavBackStackEntry) -> Unit = { entry ->
+        if (entry.lifecycle.currentState == Lifecycle.State.RESUMED) {
+            navController.navigateUp()
+        }
+    }
+
     NavHost(
         modifier = modifier,
         navController = navController,
@@ -34,31 +43,31 @@ fun GeoStudyNavHost(
             TitleScreen(
                 onClickCountryList = { navController.navigate(CountryListRoute) },
                 onClickStudyFlags = { navController.navigate(FlagRegionSelectRoute) },
-                onClickSettings = { },
+                onClickSettings = { navController.navigate(SettingsRoute) },
                 modifier = modifier
             )
         }
-        composable<FlagRegionSelectRoute> {
+        composable<FlagRegionSelectRoute> { backStackEntry ->
             FlagRegionSelectScreen(
-                onBack = { navController.popBackStack() },
+                onBack = { popBack(backStackEntry) },
                 onStart = { regions ->
                     navController.navigate(CountryFlagsRoute(regions))
                 },
                 modifier = modifier
             )
         }
-        composable<CountryFlagsRoute> {
+        composable<CountryFlagsRoute> { backStackEntry ->
             FlagStudyScreen(
-                onBack = { navController.popBackStack() },
+                onBack = { popBack(backStackEntry) },
                 modifier = modifier
             )
         }
-        composable<CountryListRoute> {
+        composable<CountryListRoute> { backStackEntry ->
             CountryListScreen(
                 onCountryClick = { code ->
                     navController.navigate(CountryDetailRoute(code))
                 },
-                onBackClick = { navController.popBackStack() },
+                onBackClick = { popBack(backStackEntry) },
                 modifier = modifier
             )
         }
@@ -67,9 +76,16 @@ fun GeoStudyNavHost(
             val country = countries.find { it.code == route.countryCode } ?: CountryUi()
             CountryDetailScreen(
                 country = country,
-                onBackClick = { navController.popBackStack() },
+                onBackClick = { popBack(backStackEntry) },
+                modifier = modifier
+            )
+        }
+        composable<SettingsRoute> { backStackEntry ->
+            SettingsScreen(
+                onBack = { popBack(backStackEntry) },
                 modifier = modifier
             )
         }
     }
 }
+
