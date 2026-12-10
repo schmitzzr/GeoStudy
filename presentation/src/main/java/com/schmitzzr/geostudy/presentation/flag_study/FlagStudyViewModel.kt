@@ -1,9 +1,13 @@
 package com.schmitzzr.geostudy.presentation.flag_study
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
+import com.schmitzzr.geostudy.domain.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.presentation.common.toCountryUi
+import com.schmitzzr.geostudy.presentation.navigation.CountryFlagsRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -14,8 +18,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class FlagStudyViewModel(
-    private val repository: CountryRepository
+    private val repository: CountryRepository,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    private val regions: Set<String> = savedStateHandle
+        .toRoute<CountryFlagsRoute>()
+        .regions
+        .split("|")
+        .filter { it.isNotEmpty() }
+        .toSet()
 
     private val order = MutableStateFlow<List<String>>(emptyList())
     private val isFlipped = MutableStateFlow(false)
@@ -28,21 +40,31 @@ class FlagStudyViewModel(
         isFlipped,
         isDialogOpen
     ) { countries, knownCodes, order, flipped, isDialogOpen ->
+        val selected = countries.inSelection()
         val byCode = countries.associateBy { it.code }
 
         val current = order
             .asSequence()
-            .filterNot {it in knownCodes}
-            .mapNotNull { byCode[it] }      // tolerates codes removed by a re-sync
-            .firstOrNull()
+            .filterNot { it in knownCodes }
+            .firstNotNullOfOrNull { byCode[it] }
+
+        val allRegions = countries
+            .map { it.region.ifBlank {"Unknown"} }
+            .toSet()
+        val selectionLabel = if (allRegions.isNotEmpty() && regions == allRegions) {
+            "All"
+        } else {
+            regions.sorted().joinToString(", ")
+        }
 
         FlagStudyState(
             isLoading = countries.isEmpty(),
             currentCountry = current?.toCountryUi(),
             isFlipped = flipped,
-            knownCount = countries.count { it.code in knownCodes },
-            totalCount = countries.size,
-            isDialogOpen = isDialogOpen
+            knownCount = selected.count { it.code in knownCodes },
+            totalCount = selected.size,
+            isDialogOpen = isDialogOpen,
+            selectionLabel = selectionLabel
         )
     }.stateIn(
         scope = viewModelScope,
@@ -53,7 +75,7 @@ class FlagStudyViewModel(
     init {
         viewModelScope.launch {
             val countries = repository.observeCountries().first { it.isNotEmpty() }
-            order.value = countries.map { it.code }.shuffled()
+            order.value = countries.inSelection().map { it.code }.shuffled()
         }
     }
 
@@ -78,7 +100,10 @@ class FlagStudyViewModel(
             }
             is FlagStudyAction.OnConfirmResetDialog -> {
                 viewModelScope.launch {
-                    repository.clearKnownFlags()
+                    val codes = repository.observeCountries().first()
+                        .inSelection()
+                        .map { it.code }
+                    codes.forEach { repository.setFlagKnown(it, false) }
                     order.value = order.value.shuffled()
                 }
                 isFlipped.value = false
@@ -93,4 +118,7 @@ class FlagStudyViewModel(
             else -> Unit
         }
     }
+
+    private fun List<Country>.inSelection(): List<Country> =
+        filter { it.region.ifBlank { "Unknown" } in regions }
 }

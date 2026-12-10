@@ -12,6 +12,7 @@ import com.schmitzzr.geostudy.presentation.CountriesViewModel
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.country_detail.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
+import com.schmitzzr.geostudy.presentation.flag_region.FlagRegionSelectScreen
 import com.schmitzzr.geostudy.presentation.flag_study.FlagStudyScreen
 import com.schmitzzr.geostudy.presentation.title.TitleScreen
 import org.koin.androidx.compose.koinViewModel
@@ -32,8 +33,17 @@ fun GeoStudyNavHost(
         composable<TitleRoute> {
             TitleScreen(
                 onClickCountryList = { navController.navigate(CountryListRoute) },
-                onClickStudyFlags = { navController.navigate(CountryFlagsRoute) },
+                onClickStudyFlags = { navController.navigate(FlagRegionSelectRoute) },
                 onClickSettings = { },
+                modifier = modifier
+            )
+        }
+        composable<FlagRegionSelectRoute> {
+            FlagRegionSelectScreen(
+                onBack = { navController.popBackStack() },
+                onStart = { regions ->
+                    navController.navigate(CountryFlagsRoute(regions))
+                },
                 modifier = modifier
             )
         }
