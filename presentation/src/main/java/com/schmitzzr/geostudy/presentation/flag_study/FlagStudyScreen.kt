@@ -20,14 +20,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.schmitzzr.geostudy.presentation.R
 import com.schmitzzr.geostudy.presentation.common.CountryUi
+import com.schmitzzr.geostudy.presentation.common.components.GeoStudyDialog
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold
 import com.schmitzzr.geostudy.presentation.flag_study.components.FlagFlashCard
-import com.schmitzzr.geostudy.presentation.flag_study.components.ResetProgressDialog
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -59,7 +61,9 @@ fun FlagStudyScreenInternal(
     modifier: Modifier = Modifier
 ) {
     if (state.isDialogOpen) {
-        ResetProgressDialog(
+        GeoStudyDialog(
+            title = stringResource(R.string.reset_all_progress),
+            subtitle = stringResource(R.string.reset_region_progress_subtitle),
             onDismiss = { onAction(FlagStudyAction.OnDismissResetDialog) },
             onConfirm = { onAction(FlagStudyAction.OnConfirmResetDialog) }
         )

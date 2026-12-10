@@ -43,4 +43,6 @@ dependencies {
     testImplementation(libs.junit)
 
     implementation(libs.coil)
+
+    implementation(libs.androidx.datastore.preferences)
 }
