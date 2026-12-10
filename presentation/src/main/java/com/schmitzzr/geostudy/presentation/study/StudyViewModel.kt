@@ -1,13 +1,14 @@
-package com.schmitzzr.geostudy.presentation.flag_study
+package com.schmitzzr.geostudy.presentation.study
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.schmitzzr.geostudy.domain.Country
+import com.schmitzzr.geostudy.domain.model.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
+import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.common.toCountryUi
-import com.schmitzzr.geostudy.presentation.navigation.CountryFlagsRoute
+import com.schmitzzr.geostudy.presentation.navigation.StudyRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,13 +18,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class FlagStudyViewModel(
+class StudyViewModel(
     private val repository: CountryRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
+    private val topic = savedStateHandle.toRoute<StudyRoute>().topic
     private val regions: Set<String> = savedStateHandle
-        .toRoute<CountryFlagsRoute>()
+        .toRoute<StudyRoute>()
         .regions
         .split("|")
         .filter { it.isNotEmpty() }
@@ -33,9 +35,9 @@ class FlagStudyViewModel(
     private val isFlipped = MutableStateFlow(false)
     private val isDialogOpen = MutableStateFlow(false)
 
-    val state: StateFlow<FlagStudyState> = combine(
+    val state: StateFlow<StudyState> = combine(
         repository.observeCountries(),
-        repository.observeKnownCodes(),
+        repository.observeKnownCodes(topic),
         order,
         isFlipped,
         isDialogOpen
@@ -49,6 +51,7 @@ class FlagStudyViewModel(
             .firstNotNullOfOrNull { byCode[it] }
 
         val allRegions = countries
+            .eligibleForTopic()
             .map { it.region.ifBlank {"Unknown"} }
             .toSet()
         val selectionLabel = if (allRegions.isNotEmpty() && regions == allRegions) {
@@ -57,7 +60,8 @@ class FlagStudyViewModel(
             regions.sorted().joinToString(", ")
         }
 
-        FlagStudyState(
+        StudyState(
+            topic = topic,
             isLoading = countries.isEmpty(),
             currentCountry = current?.toCountryUi(),
             isFlipped = flipped,
@@ -69,7 +73,7 @@ class FlagStudyViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
-        initialValue = FlagStudyState()
+        initialValue = StudyState()
     )
 
     init {
@@ -80,39 +84,39 @@ class FlagStudyViewModel(
     }
 
     fun onAction(
-        action: FlagStudyAction
+        action: StudyAction
     ) {
         when (action) {
-            is FlagStudyAction.OnClickCard -> {
+            is StudyAction.OnClickCard -> {
                 isFlipped.value = !isFlipped.value
             }
-            is FlagStudyAction.OnMarkKnown -> {
+            is StudyAction.OnMarkKnown -> {
                 val code = state.value.currentCountry?.code ?: return
                 isFlipped.value = false
                 viewModelScope.launch {
-                    repository.setFlagKnown(code, true)
+                    repository.setKnown(topic, code, true)
                 }
             }
-            is FlagStudyAction.OnNext -> {
+            is StudyAction.OnNext -> {
                 val code = state.value.currentCountry?.code ?: return
                 isFlipped.value = false
                 order.update { list -> list.filterNot { it == code } + code }
             }
-            is FlagStudyAction.OnConfirmResetDialog -> {
+            is StudyAction.OnConfirmResetDialog -> {
                 viewModelScope.launch {
                     val codes = repository.observeCountries().first()
                         .inSelection()
                         .map { it.code }
-                    codes.forEach { repository.setFlagKnown(it, false) }
+                    codes.forEach { repository.setKnown(topic, it, false) }
                     order.value = order.value.shuffled()
                 }
                 isFlipped.value = false
                 isDialogOpen.value = false
             }
-            is FlagStudyAction.OnDismissResetDialog -> {
+            is StudyAction.OnDismissResetDialog -> {
                 isDialogOpen.value = false
             }
-            is FlagStudyAction.OnResetProgress -> {
+            is StudyAction.OnResetProgress -> {
                 isDialogOpen.value = true
             }
             else -> Unit
@@ -121,4 +125,10 @@ class FlagStudyViewModel(
 
     private fun List<Country>.inSelection(): List<Country> =
         filter { it.region.ifBlank { "Unknown" } in regions }
+
+    private fun List<Country>.eligibleForTopic(): List<Country> =
+        when(topic) {
+            StudyTopic.Flags -> filter { it.flagImgUrl.isNotBlank() }
+            StudyTopic.Capitals -> filter { it.capital.isNotBlank() }
+        }
 }

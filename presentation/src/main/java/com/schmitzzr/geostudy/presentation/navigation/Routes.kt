@@ -1,5 +1,6 @@
 package com.schmitzzr.geostudy.presentation.navigation
 
+import com.schmitzzr.geostudy.domain.model.StudyTopic
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -12,10 +13,10 @@ object CountryListRoute
 data class CountryDetailRoute(val countryCode: String)
 
 @Serializable
-data class CountryFlagsRoute(val regions: String)
+data class StudyRoute(val topic: StudyTopic, val regions: String)
 
 @Serializable
-object FlagRegionSelectRoute
+data class RegionSelectRoute(val topic: StudyTopic)
 
 @Serializable
 object SettingsRoute

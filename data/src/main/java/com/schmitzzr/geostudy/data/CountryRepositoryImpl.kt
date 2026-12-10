@@ -2,18 +2,19 @@ package com.schmitzzr.geostudy.data
 
 import com.schmitzzr.geostudy.data.appconst.ExcludedCountryCodes
 import com.schmitzzr.geostudy.data.local.CountryDao
-import com.schmitzzr.geostudy.data.local.KnownFlagDao
-import com.schmitzzr.geostudy.data.local.KnownFlagEntity
+import com.schmitzzr.geostudy.data.local.KnownItemDao
+import com.schmitzzr.geostudy.data.local.KnownItemEntity
 import com.schmitzzr.geostudy.data.local.SyncMetaDao
 import com.schmitzzr.geostudy.data.local.SyncMetaEntity
 import com.schmitzzr.geostudy.data.local.toDomain
 import com.schmitzzr.geostudy.data.local.toEntity
 import com.schmitzzr.geostudy.data.remote.RestCountriesApi
 import com.schmitzzr.geostudy.data.remote.toDomain
-import com.schmitzzr.geostudy.domain.Country
+import com.schmitzzr.geostudy.domain.model.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.domain.FlagImagePreloader
 import com.schmitzzr.geostudy.domain.StudyPreferences
+import com.schmitzzr.geostudy.domain.model.StudyTopic
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -23,7 +24,7 @@ class CountryRepositoryImpl(
     private val api: RestCountriesApi,
     private val countryDao: CountryDao,
     private val syncMetaDao: SyncMetaDao,
-    private val knownFlagDao: KnownFlagDao,
+    private val knownItemDao: KnownItemDao,
     private val flagImagePreloader: FlagImagePreloader,
     private val studyPreferences: StudyPreferences
 ) : CountryRepository {
@@ -42,16 +43,18 @@ class CountryRepositoryImpl(
     override fun observeCountry(code: String): Flow<Country?> =
         countryDao.observeCountryByCode(code = code).map { it?.toDomain() }
 
-    override fun observeKnownCodes(): Flow<Set<String>> =
-        knownFlagDao.observeKnownCodes().map { it.toSet() }
+    override fun observeKnownCodes(topic: StudyTopic): Flow<Set<String>> =
+        knownItemDao.observeKnownCodes(topic = topic.name).map { it.toSet() }
 
-    override suspend fun setFlagKnown(code: String, known: Boolean) {
-        if (known) knownFlagDao.upsertKnown(entity = KnownFlagEntity(countryCode = code))
-        else knownFlagDao.deleteKnown(countryCode = code)
+    override suspend fun setKnown(topic: StudyTopic, code: String, known: Boolean) {
+        if (known) knownItemDao.upsertKnown(
+            entity = KnownItemEntity(countryCode = code, topic = topic.name)
+        )
+        else knownItemDao.deleteKnown(countryCode = code, topic = topic.name)
     }
 
-    override suspend fun clearKnownFlags() {
-        knownFlagDao.deleteAllKnown()
+    override suspend fun clearAllKnown() {
+        knownItemDao.deleteAllKnown()
     }
 
     override suspend fun refreshIfNeeded() {

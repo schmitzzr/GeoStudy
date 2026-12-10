@@ -2,7 +2,6 @@ package com.schmitzzr.geostudy.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.schmitzzr.geostudy.domain.Country
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.common.toCountryUi

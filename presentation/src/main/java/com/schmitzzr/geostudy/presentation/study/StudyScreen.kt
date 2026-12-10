@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.flag_study
+package com.schmitzzr.geostudy.presentation.study
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,27 +23,30 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.R
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyDialog
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold
-import com.schmitzzr.geostudy.presentation.flag_study.components.FlagFlashCard
+import com.schmitzzr.geostudy.presentation.study.components.CapitalFlashCard
+import com.schmitzzr.geostudy.presentation.study.components.FlagFlashCard
+import com.schmitzzr.geostudy.presentation.study.model.getText
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun FlagStudyScreen(
+fun StudyScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: FlagStudyViewModel = koinViewModel()
+    viewModel: StudyViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    FlagStudyScreenInternal(
+    StudyScreenInternal(
         state = state,
         onAction = { action ->
             when (action) {
-                is FlagStudyAction.OnExit -> onBack()
+                is StudyAction.OnExit -> onBack()
                 else -> Unit
             }
             viewModel.onAction(action)
@@ -55,22 +56,24 @@ fun FlagStudyScreen(
 }
 
 @Composable
-fun FlagStudyScreenInternal(
-    state: FlagStudyState,
-    onAction: (FlagStudyAction) -> Unit,
+fun StudyScreenInternal(
+    state: StudyState,
+    onAction: (StudyAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val topicText = state.topic.getText()
+
     if (state.isDialogOpen) {
         GeoStudyDialog(
-            title = stringResource(R.string.reset_all_progress),
-            subtitle = stringResource(R.string.reset_region_progress_subtitle),
-            onDismiss = { onAction(FlagStudyAction.OnDismissResetDialog) },
-            onConfirm = { onAction(FlagStudyAction.OnConfirmResetDialog) }
+            title = topicText.dialogTitle,
+            subtitle = topicText.dialogSubtitle,
+            onDismiss = { onAction(StudyAction.OnDismissResetDialog) },
+            onConfirm = { onAction(StudyAction.OnConfirmResetDialog) }
         )
     }
     GeoStudyScaffold(
-        title = "Study Flags",
-        onBackClick = { onAction(FlagStudyAction.OnExit) },
+        title = topicText.screenTitle,
+        onBackClick = { onAction(StudyAction.OnExit) },
     ) { paddingValues ->
         if (state.isLoading) {
             Box(
@@ -108,20 +111,31 @@ fun FlagStudyScreenInternal(
                 ) {
                     if (state.allKnown) {
                         Text(
-                            text = "All flags known!",
+                            text = topicText.allKnownText,
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.titleLarge
                         )
                     } else {
                         key(state.currentCountry?.code) {
-                            FlagFlashCard(
-                                name = state.currentCountry?.name ?: "",
-                                flagUrl = state.currentCountry?.flagImgUrl ?: "",
-                                isFlipped = state.isFlipped,
-                                onFlip = { onAction(FlagStudyAction.OnClickCard) },
-                                modifier = Modifier
-                                    .fillMaxSize()
-                            )
+                            when (state.topic) {
+                                StudyTopic.Flags -> FlagFlashCard(
+                                    name = state.currentCountry?.name ?: "",
+                                    flagUrl = state.currentCountry?.flagImgUrl ?: "",
+                                    isFlipped = state.isFlipped,
+                                    onFlip = { onAction(StudyAction.OnClickCard) },
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                )
+                                StudyTopic.Capitals -> CapitalFlashCard(
+                                    name = state.currentCountry?.name ?: "",
+                                    capital = state.currentCountry?.capital ?: "",
+                                    isFlipped = state.isFlipped,
+                                    onFlip = { onAction(StudyAction.OnClickCard) },
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                )
+                            }
+
                         }
                     }
                 }
@@ -129,14 +143,14 @@ fun FlagStudyScreenInternal(
                     modifier = Modifier.height(40.dp)
                 )
                 Button(
-                    onClick = { onAction(FlagStudyAction.OnNext) },
+                    onClick = { onAction(StudyAction.OnNext) },
                     modifier = Modifier.fillMaxWidth(0.8f),
                     enabled = !state.allKnown
                 ) {
                     Text(text = "Next")
                 }
                 OutlinedButton(
-                    onClick = { onAction(FlagStudyAction.OnMarkKnown) },
+                    onClick = { onAction(StudyAction.OnMarkKnown) },
                     modifier = Modifier.fillMaxWidth(0.8f),
                     enabled = !state.allKnown
                 ) {
@@ -144,7 +158,7 @@ fun FlagStudyScreenInternal(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 OutlinedButton(
-                    onClick = { onAction(FlagStudyAction.OnResetProgress) },
+                    onClick = { onAction(StudyAction.OnResetProgress) },
                     modifier = Modifier.fillMaxWidth(0.8f)
                 ) {
                     Text(text = "Reset progress")
@@ -156,10 +170,10 @@ fun FlagStudyScreenInternal(
 
 @Preview
 @Composable
-private fun FlagStudyScreenPreview() {
+private fun StudyScreenPreview() {
     GeoStudyTheme() {
-        FlagStudyScreenInternal(
-            state = FlagStudyState(
+        StudyScreenInternal(
+            state = StudyState(
                 isLoading = false,
                 currentCountry = CountryUi(
                     code = "USA",
@@ -176,10 +190,10 @@ private fun FlagStudyScreenPreview() {
 
 @Preview
 @Composable
-private fun FlagStudyScreenLoadingPreview() {
+private fun StudyScreenLoadingPreview() {
     GeoStudyTheme() {
-        FlagStudyScreenInternal(
-            state = FlagStudyState(
+        StudyScreenInternal(
+            state = StudyState(
                 isLoading = true,
                 currentCountry = CountryUi(
                     code = "USA",

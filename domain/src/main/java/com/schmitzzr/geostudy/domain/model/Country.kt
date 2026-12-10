@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.domain
+package com.schmitzzr.geostudy.domain.model
 
 /**
  * A simple data class representing a country.
@@ -9,6 +9,10 @@ package com.schmitzzr.geostudy.domain
  * @property population The population of the country.
  * @property flagImgUrl The URL of the flag image of the country.
  * @property isoStatusOfficial Whether the country is an official member of the ISO 3166-1 standard.
+ * @property region The region to which the country belongs.
+ * @property subregion The subregion within the region to which the country belongs.
+ * @property continents The continents to which the country belongs.
+ * @property sovereign Whether the country is a sovereign state.
  */
 data class Country(
     val code: String,

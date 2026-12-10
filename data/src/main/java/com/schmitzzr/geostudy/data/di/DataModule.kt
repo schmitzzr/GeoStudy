@@ -49,7 +49,7 @@ val dataModule = module {
             api = get(),
             countryDao = get(),
             syncMetaDao = get(),
-            knownFlagDao = get(),
+            knownItemDao = get(),
             flagImagePreloader = get(),
             studyPreferences = get()
         )

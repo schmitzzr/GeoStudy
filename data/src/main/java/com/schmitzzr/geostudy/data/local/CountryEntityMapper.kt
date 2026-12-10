@@ -1,6 +1,6 @@
 package com.schmitzzr.geostudy.data.local
 
-import com.schmitzzr.geostudy.domain.Country
+import com.schmitzzr.geostudy.domain.model.Country
 
 fun CountryEntity.toDomain() = Country(
     code = code,
