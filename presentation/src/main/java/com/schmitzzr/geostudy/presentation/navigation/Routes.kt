@@ -12,4 +12,7 @@ object CountryListRoute
 data class CountryDetailRoute(val countryCode: String)
 
 @Serializable
-object CountryFlagsRoute
+data class CountryFlagsRoute(val regions: String)
+
+@Serializable
+object FlagRegionSelectRoute

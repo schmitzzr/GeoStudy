@@ -8,7 +8,8 @@ data class FlagStudyState(
     val isFlipped: Boolean = false,
     val isDialogOpen: Boolean = false,
     val knownCount: Int = 0,
-    val totalCount: Int = 0
+    val totalCount: Int = 0,
+    val selectionLabel: String = ""
 ) {
     val allKnown: Boolean
         get() = !isLoading && currentCountry == null

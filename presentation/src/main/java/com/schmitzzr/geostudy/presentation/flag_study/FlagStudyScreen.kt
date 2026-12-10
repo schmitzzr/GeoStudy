@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -63,7 +65,7 @@ fun FlagStudyScreenInternal(
         )
     }
     GeoStudyScaffold(
-        title = "Flag Study",
+        title = "Study Flags",
         onBackClick = { onAction(FlagStudyAction.OnExit) },
     ) { paddingValues ->
         if (state.isLoading) {
@@ -85,31 +87,54 @@ fun FlagStudyScreenInternal(
                     .padding(20.dp)
             ) {
                 Text(
+                    text = "Regions selected:\n${state.selectionLabel}",
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
                     text = "Known: ${state.knownCount} / ${state.totalCount}"
                 )
-                key(state.currentCountry?.code) {
-                    FlagFlashCard(
-                        name = state.currentCountry?.name ?: "",
-                        flagUrl = state.currentCountry?.flagImgUrl ?: "",
-                        isFlipped = state.isFlipped,
-                        onFlip = { onAction(FlagStudyAction.OnClickCard) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(300.dp)
-                    )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (state.allKnown) {
+                        Text(
+                            text = "All flags known!",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    } else {
+                        key(state.currentCountry?.code) {
+                            FlagFlashCard(
+                                name = state.currentCountry?.name ?: "",
+                                flagUrl = state.currentCountry?.flagImgUrl ?: "",
+                                isFlipped = state.isFlipped,
+                                onFlip = { onAction(FlagStudyAction.OnClickCard) },
+                                modifier = Modifier
+                                    .fillMaxSize()
+                            )
+                        }
+                    }
                 }
                 Spacer(
                     modifier = Modifier.height(40.dp)
                 )
                 Button(
                     onClick = { onAction(FlagStudyAction.OnNext) },
-                    modifier = Modifier.fillMaxWidth(0.8f)
+                    modifier = Modifier.fillMaxWidth(0.8f),
+                    enabled = !state.allKnown
                 ) {
                     Text(text = "Next")
                 }
                 OutlinedButton(
                     onClick = { onAction(FlagStudyAction.OnMarkKnown) },
-                    modifier = Modifier.fillMaxWidth(0.8f)
+                    modifier = Modifier.fillMaxWidth(0.8f),
+                    enabled = !state.allKnown
                 ) {
                     Text(text = "Mark as known")
                 }
@@ -137,7 +162,8 @@ private fun FlagStudyScreenPreview() {
                     name = "United States of America",
                     flagImgUrl = ""
                 ),
-                isFlipped = true
+                isFlipped = true,
+                selectionLabel = "Africa, Asia"
             ),
             onAction = {}
         )

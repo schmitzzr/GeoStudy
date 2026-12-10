@@ -69,7 +69,7 @@ fun ResetProgressDialogContent(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "This will unmark all known flags and reshuffle them.",
+                text = "This will unmark all known flags in your selected region(s) and reshuffle them.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
