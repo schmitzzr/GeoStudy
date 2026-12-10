@@ -10,12 +10,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.CountriesViewModel
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.country_detail.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
-import com.schmitzzr.geostudy.presentation.flag_region.FlagRegionSelectScreen
-import com.schmitzzr.geostudy.presentation.flag_study.FlagStudyScreen
+import com.schmitzzr.geostudy.presentation.region_select.RegionSelectScreen
+import com.schmitzzr.geostudy.presentation.study.StudyScreen
 import com.schmitzzr.geostudy.presentation.settings.SettingsScreen
 import com.schmitzzr.geostudy.presentation.title.TitleScreen
 import org.koin.androidx.compose.koinViewModel
@@ -42,22 +43,23 @@ fun GeoStudyNavHost(
         composable<TitleRoute> {
             TitleScreen(
                 onClickCountryList = { navController.navigate(CountryListRoute) },
-                onClickStudyFlags = { navController.navigate(FlagRegionSelectRoute) },
+                onClickStudyFlags = { navController.navigate(RegionSelectRoute(StudyTopic.Flags)) },
+                onClickStudyCapitals = { navController.navigate(RegionSelectRoute(StudyTopic.Capitals)) },
                 onClickSettings = { navController.navigate(SettingsRoute) },
                 modifier = modifier
             )
         }
-        composable<FlagRegionSelectRoute> { backStackEntry ->
-            FlagRegionSelectScreen(
+        composable<RegionSelectRoute> { backStackEntry ->
+            RegionSelectScreen(
                 onBack = { popBack(backStackEntry) },
-                onStart = { regions ->
-                    navController.navigate(CountryFlagsRoute(regions))
+                onStart = { topic, regions ->
+                    navController.navigate(StudyRoute(topic, regions))
                 },
                 modifier = modifier
             )
         }
-        composable<CountryFlagsRoute> { backStackEntry ->
-            FlagStudyScreen(
+        composable<StudyRoute> { backStackEntry ->
+            StudyScreen(
                 onBack = { popBack(backStackEntry) },
                 modifier = modifier
             )

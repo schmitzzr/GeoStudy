@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.flag_region.components
+package com.schmitzzr.geostudy.presentation.region_select.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.schmitzzr.geostudy.presentation.flag_region.model.RegionChoice
+import com.schmitzzr.geostudy.presentation.region_select.model.RegionChoice
 
 @Composable
 fun RegionChoiceRow(

@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="reset_all_progress">Reset all progress?</string>
-    <string name="reset_region_progress_subtitle">This will unmark all known flags in your selected region(s) and reshuffle them.</string>
-    <string name="reset_all_progress_subtitle">This will unmark all known flags.</string>
+    <string name="reset_all_progress_subtitle">This will unmark all known data.</string>
+
+
+    <!-- Flag Study -->
+    <string name="flag_study_title">Study Flags</string>
+    <string name="reset_region_flag_subtitle">This will unmark all known flags in your selected region(s) and reshuffle them.</string>
+    <string name="all_known_flags">All flags known!</string>
+
+    <!-- Capital Study -->
+    <string name="capital_study_title">Study Capitals</string>
+    <string name="reset_region_capital_subtitle">This will unmark all known capitals in your selected region(s) and reshuffle them.</string>
+    <string name="all_known_capitals">All capitals known!</string>
+
 </resources>

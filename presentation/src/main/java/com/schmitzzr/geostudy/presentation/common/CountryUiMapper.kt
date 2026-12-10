@@ -1,6 +1,6 @@
 package com.schmitzzr.geostudy.presentation.common
 
-import com.schmitzzr.geostudy.domain.Country
+import com.schmitzzr.geostudy.domain.model.Country
 
 fun Country?.toCountryUi() : CountryUi {
     if (this == null) {

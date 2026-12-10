@@ -25,6 +25,7 @@ import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 fun TitleScreen(
     onClickCountryList: () -> Unit,
     onClickStudyFlags: () -> Unit,
+    onClickStudyCapitals: () -> Unit,
     onClickSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -67,6 +68,10 @@ fun TitleScreen(
                 onClick = onClickStudyFlags
             )
             GeoStudyButton(
+                text = "Study Capitals",
+                onClick = onClickStudyCapitals
+            )
+            GeoStudyButton(
                 text = "Settings",
                 onClick = onClickSettings
             )
@@ -79,6 +84,7 @@ fun TitleScreen(
 private fun TitleScreenPreview() {
     GeoStudyTheme() {
        TitleScreen(
+           {},
            {},
            {},
            {}

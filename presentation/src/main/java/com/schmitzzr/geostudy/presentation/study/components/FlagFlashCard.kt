@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.flag_study.components
+package com.schmitzzr.geostudy.presentation.study.components
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
