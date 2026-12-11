@@ -9,34 +9,20 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+import com.schmitzzr.geostudy.domain.model.ColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.CoastalDarkColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.CoastalLightColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.ForestDarkColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.ForestLightColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.OceanDarkColorScheme
+import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.OceanLightColorScheme
 
 @Composable
 fun GeoStudyTheme(
-    darkTheme: Boolean = false, //isSystemInDarkTheme(),
+    darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
+    colorScheme: ColorScheme = ColorScheme.COASTAL,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -45,8 +31,8 @@ fun GeoStudyTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> colorScheme.getColorScheme(true)
+        else -> colorScheme.getColorScheme(false)
     }
 
     MaterialTheme(
@@ -55,3 +41,16 @@ fun GeoStudyTheme(
         content = content
     )
 }
+
+private fun ColorScheme.getColorScheme(darkTheme: Boolean) =
+    when (this) {
+        ColorScheme.COASTAL -> {
+            if (darkTheme) CoastalDarkColorScheme else CoastalLightColorScheme
+        }
+        ColorScheme.FOREST -> {
+            if (darkTheme) ForestDarkColorScheme else ForestLightColorScheme
+        }
+        ColorScheme.OCEAN -> {
+            if (darkTheme) OceanDarkColorScheme else OceanLightColorScheme
+        }
+    }

@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.schmitzzr.geostudy.domain.model.StudyTopic
+import com.schmitzzr.geostudy.presentation.common.components.GeoStudyButton
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold
 import com.schmitzzr.geostudy.presentation.region_select.components.RegionChoiceRow
 import com.schmitzzr.geostudy.presentation.region_select.model.RegionChoice
@@ -77,16 +78,13 @@ private fun FlagRegionSelectScreenInternal(
                     .padding(paddingValues)
                     .fillMaxSize()
             ) {
-                OutlinedButton(
+                GeoStudyButton(
+                    text = if (state.regions.all {it.checked}) "Clear" else "Select all",
                     onClick = { onAction(RegionSelectAction.OnSelectAll) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 40.dp, vertical = 20.dp)
-                ) {
-                    Text(
-                        text = if (state.regions.all {it.checked}) "Clear" else "Select all"
-                    )
-                }
+                )
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)
