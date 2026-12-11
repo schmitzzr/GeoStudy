@@ -20,9 +20,15 @@ class SettingsViewModel(
 
     val state: StateFlow<SettingsState> = combine(
         studyPreferences.sovereignOnly,
+        studyPreferences.theme,
+        studyPreferences.colorScheme,
         ui
-    ) { sovereignOnly, uiState ->
-        uiState.copy(sovereignOnly = sovereignOnly)
+    ) { sovereignOnly, theme, colorScheme, uiState ->
+        uiState.copy(
+            sovereignOnly = sovereignOnly,
+            themeMode = theme,
+            colorScheme = colorScheme
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
@@ -34,6 +40,16 @@ class SettingsViewModel(
             is SettingsAction.OnSetSovereignOnly -> {
                 viewModelScope.launch {
                     studyPreferences.setSovereignOnly(action.enabled)
+                }
+            }
+            is SettingsAction.OnSetTheme -> {
+                viewModelScope.launch {
+                    studyPreferences.setTheme(action.theme)
+                }
+            }
+            is SettingsAction.OnSetColorScheme -> {
+                viewModelScope.launch {
+                    studyPreferences.setColorScheme(action.colorScheme)
                 }
             }
             is SettingsAction.OnClearKnownFlags -> {

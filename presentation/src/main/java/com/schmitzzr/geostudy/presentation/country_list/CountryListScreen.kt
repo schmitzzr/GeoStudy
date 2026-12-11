@@ -182,7 +182,7 @@ fun CountryListScreenInternal(
                             )
                             if (index < section.countries.lastIndex) {
                                 HorizontalDivider(
-                                    color = Color.DarkGray,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     thickness = 1.dp
                                 )
                             }
