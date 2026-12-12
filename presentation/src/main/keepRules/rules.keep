@@ -10,3 +10,14 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+-keepclassmembers enum com.schmitzzr.geostudy.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+-keep enum com.schmitzzr.geostudy.** { *; }
+
+# Navigation + API serialization (if you ever see release-only crashes)
+-keep class com.schmitzzr.geostudy.presentation.navigation.** { *; }
+-keep class com.schmitzzr.geostudy.data.remote.** { *; }

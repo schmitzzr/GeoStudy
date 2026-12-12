@@ -80,13 +80,13 @@ private fun GeoStudyDialogContent(
         ) {
             OutlinedButton(
                 onClick = onDismiss,
-                modifier = Modifier.width(100.dp)
+                modifier = Modifier.width(120.dp)
             ) {
                 Text(text = "Cancel")
             }
             Button(
                 onClick = onConfirm,
-                modifier = Modifier.width(100.dp)
+                modifier = Modifier.width(120.dp)
             ) {
                 Text(text = "Confirm")
             }

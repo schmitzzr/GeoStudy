@@ -1,6 +1,15 @@
+import java.util.Properties
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+val localProps = Properties().apply {
+    val file = project.rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -29,10 +38,20 @@ android {
         buildConfigField("String", "REST_COUNTRIES_API_KEY", "\"$key\"")
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = localProps.getProperty("RELEASE_STORE_FILE")?.let { file(it) }
+            storePassword = localProps.getProperty("RELEASE_STORE_PASSWORD")
+            keyAlias = localProps.getProperty("RELEASE_KEY_ALIAS")
+            keyPassword = localProps.getProperty("RELEASE_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -44,6 +63,12 @@ android {
         compose = true
         buildConfig = true
     }
+}
+
+val buildTimestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
+
+base {
+    archivesName.set("GeoStudy-${android.defaultConfig.versionName}-$buildTimestamp")
 }
 
 dependencies {
