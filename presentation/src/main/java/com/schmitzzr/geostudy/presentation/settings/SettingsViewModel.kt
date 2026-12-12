@@ -52,7 +52,7 @@ class SettingsViewModel(
                     studyPreferences.setColorScheme(action.colorScheme)
                 }
             }
-            is SettingsAction.OnClearKnownFlags -> {
+            is SettingsAction.OnClearProgress -> {
                 ui.value = ui.value.copy(isDialogOpen = true)
             }
             is SettingsAction.OnConfirmClearDialog -> {
