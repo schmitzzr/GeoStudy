@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class StudyViewModel(
     private val repository: CountryRepository,
@@ -32,16 +34,16 @@ class StudyViewModel(
         .toSet()
 
     private val order = MutableStateFlow<List<String>>(emptyList())
-    private val isFlipped = MutableStateFlow(false)
-    private val isDialogOpen = MutableStateFlow(false)
+    private val lastUndo = MutableStateFlow<UndoEntry?>(null)
+    private val ui = MutableStateFlow(StudyState())
 
     val state: StateFlow<StudyState> = combine(
         repository.observeCountries(),
         repository.observeKnownCodes(topic),
         order,
-        isFlipped,
-        isDialogOpen
-    ) { countries, knownCodes, order, flipped, isDialogOpen ->
+        lastUndo,
+        ui
+    ) { countries, knownCodes, order, lastUndo, ui ->
         val selected = countries.inSelection()
         val byCode = countries.associateBy { it.code }
 
@@ -64,10 +66,11 @@ class StudyViewModel(
             topic = topic,
             isLoading = countries.isEmpty(),
             currentCountry = current?.toCountryUi(),
-            isFlipped = flipped,
+            isFlipped = ui.isFlipped,
+            canUndo = lastUndo != null,
             knownCount = selected.count { it.code in knownCodes },
             totalCount = selected.size,
-            isDialogOpen = isDialogOpen,
+            isDialogOpen = ui.isDialogOpen,
             selectionLabel = selectionLabel
         )
     }.stateIn(
@@ -88,36 +91,76 @@ class StudyViewModel(
     ) {
         when (action) {
             is StudyAction.OnClickCard -> {
-                isFlipped.value = !isFlipped.value
+                ui.update {
+                    it.copy(
+                        isFlipped = !it.isFlipped
+                    )
+                }
             }
             is StudyAction.OnMarkKnown -> {
                 val code = state.value.currentCountry?.code ?: return
-                isFlipped.value = false
-                viewModelScope.launch {
-                    repository.setKnown(topic, code, true)
+                lastUndo.value = UndoEntry(code, markedKnown = true)
+                ui.update {
+                    it.copy(
+                        isFlipped = false
+                    )
                 }
+                persistKnown(code, true)
             }
             is StudyAction.OnNext -> {
                 val code = state.value.currentCountry?.code ?: return
-                isFlipped.value = false
+                lastUndo.value = UndoEntry(code, markedKnown = false)
+                ui.update {
+                    it.copy(
+                        isFlipped = false
+                    )
+                }
                 order.update { list -> list.filterNot { it == code } + code }
             }
+            is StudyAction.OnUndo -> {
+                val entry = lastUndo.value ?: return
+                lastUndo.value = null
+                ui.update {
+                    it.copy(
+                        isFlipped = false
+                    )
+                }
+                if (entry.markedKnown) {
+                    persistKnown(entry.code, false)
+                }
+                order.update { list -> listOf(entry.code) + list.filterNot { it == entry.code } }
+            }
             is StudyAction.OnConfirmResetDialog -> {
+                lastUndo.value = null
                 viewModelScope.launch {
-                    val codes = repository.observeCountries().first()
-                        .inSelection()
-                        .map { it.code }
-                    codes.forEach { repository.setKnown(topic, it, false) }
+                    knownMutex.withLock {
+                        val codes = repository.observeCountries().first()
+                            .inSelection()
+                            .map { it.code }
+                        codes.forEach { repository.setKnown(topic, it, false) }
+                    }
                     order.value = order.value.shuffled()
                 }
-                isFlipped.value = false
-                isDialogOpen.value = false
+                ui.update {
+                    it.copy(
+                        isFlipped = false,
+                        isDialogOpen = false
+                    )
+                }
             }
             is StudyAction.OnDismissResetDialog -> {
-                isDialogOpen.value = false
+                ui.update {
+                    it.copy(
+                        isDialogOpen = false
+                    )
+                }
             }
             is StudyAction.OnResetProgress -> {
-                isDialogOpen.value = true
+                ui.update {
+                    it.copy(
+                        isDialogOpen = true,
+                    )
+                }
             }
             else -> Unit
         }
@@ -131,4 +174,19 @@ class StudyViewModel(
             StudyTopic.Flags -> filter { it.flagImgUrl.isNotBlank() }
             StudyTopic.Capitals -> filter { it.capital.isNotBlank() }
         }
+
+    private val knownMutex = Mutex()
+
+    private fun persistKnown(code: String, known: Boolean) {
+        viewModelScope.launch {
+            knownMutex.withLock {
+                repository.setKnown(topic, code, known)
+            }
+        }
+    }
 }
+
+private data class UndoEntry(
+    val code: String,
+    val markedKnown: Boolean
+)
