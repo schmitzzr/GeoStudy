@@ -13,9 +13,11 @@ import androidx.navigation.toRoute
 import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.CountriesViewModel
 import com.schmitzzr.geostudy.presentation.common.CountryUi
-import com.schmitzzr.geostudy.presentation.country_detail.CountryDetailScreen
+import com.schmitzzr.geostudy.presentation.country_list.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
-import com.schmitzzr.geostudy.presentation.region_select.RegionSelectScreen
+import com.schmitzzr.geostudy.presentation.quiz.QuizScreen
+import com.schmitzzr.geostudy.presentation.quiz.QuizSelectScreen
+import com.schmitzzr.geostudy.presentation.study.RegionSelectScreen
 import com.schmitzzr.geostudy.presentation.study.StudyScreen
 import com.schmitzzr.geostudy.presentation.settings.SettingsScreen
 import com.schmitzzr.geostudy.presentation.title.TitleScreen
@@ -45,6 +47,7 @@ fun GeoStudyNavHost(
                 onClickCountryList = { navController.navigate(CountryListRoute) },
                 onClickStudyFlags = { navController.navigate(RegionSelectRoute(StudyTopic.Flags)) },
                 onClickStudyCapitals = { navController.navigate(RegionSelectRoute(StudyTopic.Capitals)) },
+                onClickQuiz = { navController.navigate(QuizSelectRoute) },
                 onClickSettings = { navController.navigate(SettingsRoute) },
                 modifier = modifier
             )
@@ -84,6 +87,21 @@ fun GeoStudyNavHost(
         }
         composable<SettingsRoute> { backStackEntry ->
             SettingsScreen(
+                onBack = { popBack(backStackEntry) },
+                modifier = modifier
+            )
+        }
+        composable<QuizSelectRoute> { backStackEntry ->
+            QuizSelectScreen(
+                onBack = { popBack(backStackEntry) },
+                onStartQuiz = { numQuestions ->
+                    navController.navigate(QuizRoute(numQuestions))
+                },
+                modifier = modifier
+            )
+        }
+        composable<QuizRoute> { backStackEntry ->
+            QuizScreen(
                 onBack = { popBack(backStackEntry) },
                 modifier = modifier
             )

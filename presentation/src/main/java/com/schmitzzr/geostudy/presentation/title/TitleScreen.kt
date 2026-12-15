@@ -27,6 +27,7 @@ fun TitleScreen(
     onClickCountryList: () -> Unit,
     onClickStudyFlags: () -> Unit,
     onClickStudyCapitals: () -> Unit,
+    onClickQuiz: () -> Unit,
     onClickSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -75,6 +76,10 @@ fun TitleScreen(
                 onClick = onClickStudyCapitals
             )
             GeoStudyButton(
+                text = "Quiz Yourself!",
+                onClick = onClickQuiz
+            )
+            GeoStudyButton(
                 text = "Settings",
                 onClick = onClickSettings
             )
@@ -87,6 +92,7 @@ fun TitleScreen(
 private fun TitleScreenPreview() {
     GeoStudyTheme() {
        TitleScreen(
+           {},
            {},
            {},
            {},

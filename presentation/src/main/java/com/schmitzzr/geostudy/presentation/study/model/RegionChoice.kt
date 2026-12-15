@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.region_select.model
+package com.schmitzzr.geostudy.presentation.study.model
 
 data class RegionChoice(
     val name: String,

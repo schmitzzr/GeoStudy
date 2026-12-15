@@ -1,13 +1,11 @@
 package com.schmitzzr.geostudy.presentation.country_list
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -18,12 +16,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,11 +28,9 @@ import com.schmitzzr.geostudy.presentation.country_list.components.CountryListIt
 import com.schmitzzr.geostudy.presentation.country_list.components.CountrySectionStickyHeader
 import com.schmitzzr.geostudy.presentation.country_list.components.CountrySortGroupSheet
 import com.schmitzzr.geostudy.presentation.country_list.model.CountrySection
-import com.schmitzzr.geostudy.presentation.country_list.model.comparator
-import com.schmitzzr.geostudy.presentation.country_list.model.groupKey
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import kotlin.collections.forEach
 
 @Composable
 fun CountryListScreen(
