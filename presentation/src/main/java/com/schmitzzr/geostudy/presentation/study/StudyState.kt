@@ -7,6 +7,7 @@ data class StudyState(
     val topic: StudyTopic = StudyTopic.Flags,
     val isLoading: Boolean = true,
     val currentCountry: CountryUi? = null,
+    val canUndo: Boolean = false,
     val isFlipped: Boolean = false,
     val isDialogOpen: Boolean = false,
     val knownCount: Int = 0,
