@@ -94,8 +94,8 @@ fun GeoStudyNavHost(
         composable<QuizSelectRoute> { backStackEntry ->
             QuizSelectScreen(
                 onBack = { popBack(backStackEntry) },
-                onStartQuiz = { numQuestions ->
-                    navController.navigate(QuizRoute(numQuestions))
+                onStartQuiz = { numQuestions, quizTopic ->
+                    navController.navigate(QuizRoute(numQuestions, quizTopic))
                 },
                 modifier = modifier
             )

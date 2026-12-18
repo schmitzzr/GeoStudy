@@ -1,6 +1,7 @@
 package com.schmitzzr.geostudy.presentation.navigation
 
 import com.schmitzzr.geostudy.domain.model.StudyTopic
+import com.schmitzzr.geostudy.presentation.common.QuizTopic
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -25,7 +26,7 @@ object SettingsRoute
 object QuizSelectRoute
 
 @Serializable
-data class QuizRoute(val numQuestions: Int)
+data class QuizRoute(val numQuestions: Int, val quizTopic: QuizTopic)
 
 @Serializable
 object QuizResultRoute
