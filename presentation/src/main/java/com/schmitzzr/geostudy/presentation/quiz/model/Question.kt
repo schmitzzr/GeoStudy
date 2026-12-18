@@ -4,7 +4,7 @@ sealed interface Question {
     val question: String
     val answer: String
 
-    fun isCorrect(userAnswer: String) = answer.equals(userAnswer, ignoreCase = true)
+    fun isCorrect(userAnswer: String) = answer.equals(userAnswer.trim(), ignoreCase = true)
 
     data class Flag(
         override val question: String = "Which country's flag is this?",
@@ -12,13 +12,7 @@ sealed interface Question {
         val flagUrl: String
     ) : Question
 
-    data class CapitalToCountry(
-        override val question: String = "Which country has this capital?",
-        override val answer: String,
-        val capital: String
-    ) : Question
-
-    data class CountryToCapital(
+    data class Capital(
         override val question: String = "What is the capital of this country?",
         override val answer: String,
         val country: String

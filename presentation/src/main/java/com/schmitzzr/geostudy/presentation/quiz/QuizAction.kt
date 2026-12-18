@@ -6,4 +6,5 @@ sealed interface QuizAction {
     data class OnSelectSuggestion(val name: String) : QuizAction
     data object OnSubmitAnswer : QuizAction
     data object OnNext : QuizAction
+    data object OnRestart : QuizAction
 }
