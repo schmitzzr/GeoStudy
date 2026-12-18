@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.region_select
+package com.schmitzzr.geostudy.presentation.study
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -7,8 +7,7 @@ import androidx.navigation.toRoute
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.navigation.RegionSelectRoute
-import com.schmitzzr.geostudy.presentation.navigation.StudyRoute
-import com.schmitzzr.geostudy.presentation.region_select.model.RegionChoice
+import com.schmitzzr.geostudy.presentation.study.model.RegionChoice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

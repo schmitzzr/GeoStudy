@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.country_detail
+package com.schmitzzr.geostudy.presentation.country_list
 
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +15,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.schmitzzr.geostudy.presentation.common.CountryUi
 import com.schmitzzr.geostudy.presentation.common.components.FlagImage
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold

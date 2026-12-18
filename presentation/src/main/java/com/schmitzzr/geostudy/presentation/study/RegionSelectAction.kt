@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.region_select
+package com.schmitzzr.geostudy.presentation.study
 
 sealed interface RegionSelectAction {
     data object OnBack: RegionSelectAction

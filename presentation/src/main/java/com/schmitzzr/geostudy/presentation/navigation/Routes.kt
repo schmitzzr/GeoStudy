@@ -20,3 +20,12 @@ data class RegionSelectRoute(val topic: StudyTopic)
 
 @Serializable
 object SettingsRoute
+
+@Serializable
+object QuizSelectRoute
+
+@Serializable
+data class QuizRoute(val numQuestions: Int)
+
+@Serializable
+object QuizResultRoute

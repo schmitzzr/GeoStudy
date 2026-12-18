@@ -1,4 +1,4 @@
-package com.schmitzzr.geostudy.presentation.region_select
+package com.schmitzzr.geostudy.presentation.study
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,8 +21,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.schmitzzr.geostudy.domain.model.StudyTopic
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyButton
 import com.schmitzzr.geostudy.presentation.common.components.GeoStudyScaffold
-import com.schmitzzr.geostudy.presentation.region_select.components.RegionChoiceRow
-import com.schmitzzr.geostudy.presentation.region_select.model.RegionChoice
+import com.schmitzzr.geostudy.presentation.study.components.RegionChoiceRow
+import com.schmitzzr.geostudy.presentation.study.model.RegionChoice
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
 import org.koin.androidx.compose.koinViewModel
 

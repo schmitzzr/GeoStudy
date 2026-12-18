@@ -1,7 +1,7 @@
-package com.schmitzzr.geostudy.presentation.region_select
+package com.schmitzzr.geostudy.presentation.study
 
 import com.schmitzzr.geostudy.domain.model.StudyTopic
-import com.schmitzzr.geostudy.presentation.region_select.model.RegionChoice
+import com.schmitzzr.geostudy.presentation.study.model.RegionChoice
 
 data class RegionSelectState(
     val isLoading: Boolean = true,
