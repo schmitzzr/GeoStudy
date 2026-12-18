@@ -2,6 +2,7 @@ package com.schmitzzr.geostudy.presentation.di
 
 import com.schmitzzr.geostudy.presentation.CountriesViewModel
 import com.schmitzzr.geostudy.presentation.country_list.CountryListViewModel
+import com.schmitzzr.geostudy.presentation.quiz.QuizSelectViewModel
 import com.schmitzzr.geostudy.presentation.quiz.QuizViewModel
 import com.schmitzzr.geostudy.presentation.study.RegionSelectViewModel
 import com.schmitzzr.geostudy.presentation.study.StudyViewModel
@@ -16,4 +17,5 @@ val presentationModule = module {
     viewModelOf(::RegionSelectViewModel)
     viewModelOf(::SettingsViewModel)
     viewModelOf(::QuizViewModel)
+    viewModelOf(::QuizSelectViewModel)
 }

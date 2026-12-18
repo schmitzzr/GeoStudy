@@ -3,8 +3,11 @@ package com.schmitzzr.geostudy.presentation.quiz
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.schmitzzr.geostudy.domain.CountryRepository
 import com.schmitzzr.geostudy.domain.model.Country
+import com.schmitzzr.geostudy.presentation.common.QuizTopic
+import com.schmitzzr.geostudy.presentation.navigation.QuizRoute
 import com.schmitzzr.geostudy.presentation.quiz.model.Feedback
 import com.schmitzzr.geostudy.presentation.quiz.model.Question
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,8 +23,7 @@ class QuizViewModel(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val flagCount = 5
-    private val capitalCount = 5
+    private val route = savedStateHandle.toRoute<QuizRoute>()
 
     private var countries: List<Country> = emptyList()
     private val ui = MutableStateFlow(QuizState())
@@ -67,16 +69,14 @@ class QuizViewModel(
     }
 
     private fun buildQuestions(countries: List<Country>) : List<Question> {
+        val counts = questionCounts(route.numQuestions, route.quizTopic)
         val withFlags = countries.filter { it.flagImgUrl.isNotBlank() }.shuffled()
         val withCapitals = countries.filter { it.capital.isNotBlank() }.shuffled()
 
-        val flagCountries = withFlags.take(flagCount)
-        val capitalCountries = withCapitals.take(capitalCount)
-
         return (
-            flagCountries.map {
+            withFlags.take(counts.flags).map {
                 Question.Flag(answer = it.name, flagUrl = it.flagImgUrl)
-            } + capitalCountries.map {
+            } + withCapitals.take(counts.capitals).map {
                 Question.Capital(answer = it.capital, country = it.name)
             }
         ).shuffled()
@@ -152,5 +152,23 @@ class QuizViewModel(
             is Question.Capital -> allCapitalNames
         }
         return pool.filter { it.contains(query, ignoreCase = true) }.take(8)
+    }
+
+    private data class QuestionCounts(
+        val flags: Int,
+        val capitals: Int
+    )
+
+    private fun questionCounts(
+        total: Int,
+        topic: QuizTopic
+    ) : QuestionCounts = when (topic) {
+        QuizTopic.FLAGS -> QuestionCounts(total, 0)
+        QuizTopic.CAPITALS -> QuestionCounts(0, total)
+        QuizTopic.ALL -> {
+            val minEach = (total + 2) / 3
+            val flags = (minEach..(total - minEach)).random()
+            QuestionCounts(flags = flags, capitals = total - flags)
+        }
     }
 }
