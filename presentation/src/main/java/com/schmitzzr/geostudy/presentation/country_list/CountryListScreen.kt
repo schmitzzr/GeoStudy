@@ -35,7 +35,6 @@ import kotlin.collections.forEach
 @Composable
 fun CountryListScreen(
     onCountryClick: (String) -> Unit,
-    onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: CountryListViewModel = koinViewModel()
 ) {
@@ -45,7 +44,6 @@ fun CountryListScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                is CountryListAction.OnBackClick -> onBackClick()
                 is CountryListAction.OnCountryClick -> onCountryClick(action.code)
                 else -> Unit
             }
@@ -85,9 +83,6 @@ fun CountryListScreenInternal(
 
     GeoStudyScaffold(
         title = "Countries",
-        onBackClick = {
-            onAction(CountryListAction.OnBackClick)
-        },
         actions = {
             IconButton(onClick = { onAction(CountryListAction.OnOpenSortGroupSheet) }) {
                 Icon(

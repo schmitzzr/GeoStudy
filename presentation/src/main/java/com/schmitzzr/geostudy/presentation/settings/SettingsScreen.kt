@@ -36,7 +36,6 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun SettingsScreen(
-    onBack: () -> Unit,
     onOpenNotifications: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel()
@@ -47,7 +46,6 @@ fun SettingsScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                SettingsAction.OnBack -> onBack()
                 SettingsAction.OnOpenNotifications -> onOpenNotifications()
                 else -> viewModel.onAction(action)
             }
@@ -72,8 +70,7 @@ fun SettingsScreenInternal(
     }
 
     GeoStudyScaffold(
-        title = "Settings",
-        onBackClick = { onAction(SettingsAction.OnBack) },
+        title = "Settings"
     ) { paddingValues ->
         if (!state.isLoading) {
             Column(

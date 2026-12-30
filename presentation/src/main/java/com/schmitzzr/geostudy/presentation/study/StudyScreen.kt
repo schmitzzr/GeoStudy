@@ -40,7 +40,6 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun StudyScreen(
-    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: StudyViewModel = koinViewModel()
 ) {
@@ -50,7 +49,6 @@ fun StudyScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                is StudyAction.OnExit -> onBack()
                 else -> Unit
             }
             viewModel.onAction(action)
@@ -76,8 +74,7 @@ fun StudyScreenInternal(
         )
     }
     GeoStudyScaffold(
-        title = topicText.screenTitle,
-        onBackClick = { onAction(StudyAction.OnExit) },
+        title = topicText.screenTitle
     ) { paddingValues ->
         if (state.isLoading) {
             Box(

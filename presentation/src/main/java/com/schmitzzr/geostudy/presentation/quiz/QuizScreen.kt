@@ -34,7 +34,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun QuizScreen(
-    onBack: () -> Unit,
+    onExit: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizViewModel = koinViewModel()
 ) {
@@ -44,9 +44,7 @@ fun QuizScreen(
         state = state,
         onAction = { action ->
             when(action) {
-                is QuizAction.OnExit -> {
-                    onBack()
-                }
+                QuizAction.OnExit -> onExit()
                 else -> Unit
             }
             viewModel.onAction(action)
@@ -62,10 +60,7 @@ private fun QuizScreenInternal(
     modifier: Modifier = Modifier
 ) {
     GeoStudyScaffold(
-        title = "Quiz",
-        onBackClick = {
-            onAction(QuizAction.OnExit)
-        }
+        title = "Quiz"
     ) { paddingValues ->
         if (state.isLoading) {
             Box(
