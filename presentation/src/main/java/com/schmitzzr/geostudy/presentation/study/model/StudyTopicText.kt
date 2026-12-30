@@ -24,7 +24,7 @@ fun StudyTopic.getText(): StudyTopicText =
         StudyTopic.Capitals -> StudyTopicText(
             screenTitle = stringResource(R.string.capital_study_title),
             dialogTitle = stringResource(R.string.reset_all_progress),
-            dialogSubtitle = stringResource(R.string.reset_region_flag_subtitle),
+            dialogSubtitle = stringResource(R.string.reset_region_capital_subtitle),
             allKnownText = stringResource(R.string.all_known_capitals)
         )
     }
