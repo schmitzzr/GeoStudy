@@ -28,7 +28,6 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RegionSelectScreen(
-    onBack: () -> Unit,
     onStart: (StudyTopic, String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: RegionSelectViewModel = koinViewModel()
@@ -39,7 +38,6 @@ fun RegionSelectScreen(
         state = state,
         onAction = { action ->
             when (action) {
-                RegionSelectAction.OnBack -> onBack()
                 is RegionSelectAction.OnStart -> onStart(state.topic, action.regions)
                 else -> Unit
             }
@@ -58,7 +56,6 @@ private fun FlagRegionSelectScreenInternal(
 
     GeoStudyScaffold(
         title = "Select regions to study",
-        onBackClick = { onAction(RegionSelectAction.OnBack) },
     ) { paddingValues ->
         if (state.isLoading) {
             Box(

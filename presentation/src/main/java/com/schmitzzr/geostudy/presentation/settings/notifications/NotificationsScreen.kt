@@ -43,7 +43,6 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun NotificationsScreen(
-    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: NotificationsViewModel = koinViewModel()
 ) {
@@ -77,7 +76,6 @@ fun NotificationsScreen(
         onAction = { action ->
             viewModel.onAction(action)
             when (action) {
-                NotificationsAction.OnBack -> onBack()
                 NotificationsAction.OnOpenSystemSettings -> openNotificationSettings(context)
                 is NotificationsAction.OnSetFrequency -> {
                     if (action.frequency != NotificationFrequency.NONE &&

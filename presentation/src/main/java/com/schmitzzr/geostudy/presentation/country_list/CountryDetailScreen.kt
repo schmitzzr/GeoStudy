@@ -24,13 +24,10 @@ import com.schmitzzr.geostudy.presentation.util.toFormattedNumber
 @Composable
 fun CountryDetailScreen(
     country: CountryUi,
-    onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Log.d("CountryDetailScreen", "country: $country")
     GeoStudyScaffold(
-        title = country.name,
-        onBackClick = onBackClick
+        title = country.name
     ) { paddingValues ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -108,8 +105,7 @@ private fun CountryDetailScreenPreview() {
                 region = "Americas",
                 subregion = "Northern America",
                 continents = listOf("North America")
-            ),
-            onBackClick = {}
+            )
         )
     }
 }
