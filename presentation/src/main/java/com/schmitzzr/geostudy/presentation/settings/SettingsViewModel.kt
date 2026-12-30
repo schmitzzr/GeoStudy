@@ -27,7 +27,8 @@ class SettingsViewModel(
         uiState.copy(
             sovereignOnly = sovereignOnly,
             themeMode = theme,
-            colorScheme = colorScheme
+            colorScheme = colorScheme,
+            isLoading = false
         )
     }.stateIn(
         scope = viewModelScope,

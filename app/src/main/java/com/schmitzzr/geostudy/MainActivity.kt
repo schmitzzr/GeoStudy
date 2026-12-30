@@ -7,20 +7,22 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.schmitzzr.geostudy.domain.StudyPreferences
 import com.schmitzzr.geostudy.domain.model.ColorScheme
 import com.schmitzzr.geostudy.domain.model.ThemeMode
 import com.schmitzzr.geostudy.presentation.navigation.GeoStudyNavHost
 import com.schmitzzr.geostudy.presentation.ui.theme.GeoStudyTheme
+import com.schmitzzr.geostudy.reminders.ReminderNotifier
+import org.koin.android.ext.android.inject
 import org.koin.compose.koinInject
 
 class MainActivity : ComponentActivity() {
+
+    private val reminderNotifier: ReminderNotifier by inject()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -56,5 +58,10 @@ class MainActivity : ComponentActivity() {
                 GeoStudyNavHost()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        reminderNotifier.dismiss()
     }
 }

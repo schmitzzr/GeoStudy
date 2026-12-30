@@ -23,6 +23,9 @@ data class RegionSelectRoute(val topic: StudyTopic)
 object SettingsRoute
 
 @Serializable
+object NotificationsRoute
+
+@Serializable
 object QuizSelectRoute
 
 @Serializable
