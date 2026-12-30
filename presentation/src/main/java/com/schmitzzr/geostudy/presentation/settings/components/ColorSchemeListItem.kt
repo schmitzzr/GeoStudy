@@ -2,34 +2,18 @@ package com.schmitzzr.geostudy.presentation.settings.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.schmitzzr.geostudy.domain.model.ColorScheme
-import com.schmitzzr.geostudy.presentation.R
+import com.schmitzzr.geostudy.presentation.common.components.DropdownListItem
 import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.CoastalDarkColorScheme
 import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.CoastalLightColorScheme
 import com.schmitzzr.geostudy.presentation.ui.theme.color_schemes.ForestDarkColorScheme
@@ -43,50 +27,15 @@ fun ColorSchemeListItem(
     onSetColorScheme: (ColorScheme) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var menuExpanded by remember { mutableStateOf(false) }
-
-    ListItem(
-        headlineContent = { Text("Set color scheme") },
-        supportingContent = { Text("Choose between preset color schemes") },
-        trailingContent = {
-            Box(
-                modifier = Modifier
-                    .width(140.dp)
-                    .border(1.dp, MaterialTheme.colorScheme.onBackground)
-            ) {
-                TextButton(onClick = { menuExpanded = true }) {
-                    ColorSchemeIcon(colorScheme = colorScheme)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = colorScheme.label(),
-                        modifier = Modifier.weight(1f)
-                    )
-                    Icon(
-                        imageVector = ImageVector.vectorResource(R.drawable.arrow_dropdown),
-                        contentDescription = null
-                    )
-                }
-            }
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = { menuExpanded = false },
-                modifier = Modifier.width(140.dp)
-            ) {
-                ColorScheme.entries.forEach { scheme ->
-                    DropdownMenuItem(
-                        text = { Text(scheme.label()) },
-                        onClick = {
-                            onSetColorScheme(scheme)
-                            menuExpanded = false
-                        },
-                        leadingIcon = {
-                            ColorSchemeIcon(colorScheme = scheme)
-                        }
-                    )
-                }
-            }
-        },
-        modifier = modifier.clickable { menuExpanded = true }
+    DropdownListItem(
+        title = "Set color scheme",
+        subtitle = "Choose between preset color schemes",
+        selected = colorScheme,
+        options = ColorScheme.entries,
+        label = { it.label() },
+        onSelect = onSetColorScheme,
+        modifier = modifier,
+        leadingIcon = { ColorSchemeIcon(colorScheme = it) }
     )
 }
 

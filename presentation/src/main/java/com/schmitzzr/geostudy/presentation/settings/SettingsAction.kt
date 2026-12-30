@@ -11,4 +11,5 @@ sealed interface SettingsAction {
     data class OnSetSovereignOnly(val enabled: Boolean): SettingsAction
     data class OnSetTheme(val theme: ThemeMode): SettingsAction
     data class OnSetColorScheme(val colorScheme: ColorScheme): SettingsAction
+    data object OnOpenNotifications: SettingsAction
 }

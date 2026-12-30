@@ -17,6 +17,7 @@ import com.schmitzzr.geostudy.presentation.country_list.CountryDetailScreen
 import com.schmitzzr.geostudy.presentation.country_list.CountryListScreen
 import com.schmitzzr.geostudy.presentation.quiz.QuizScreen
 import com.schmitzzr.geostudy.presentation.quiz.QuizSelectScreen
+import com.schmitzzr.geostudy.presentation.settings.notifications.NotificationsScreen
 import com.schmitzzr.geostudy.presentation.study.RegionSelectScreen
 import com.schmitzzr.geostudy.presentation.study.StudyScreen
 import com.schmitzzr.geostudy.presentation.settings.SettingsScreen
@@ -87,6 +88,13 @@ fun GeoStudyNavHost(
         }
         composable<SettingsRoute> { backStackEntry ->
             SettingsScreen(
+                onBack = { popBack(backStackEntry) },
+                onOpenNotifications = { navController.navigate(NotificationsRoute) },
+                modifier = modifier
+            )
+        }
+        composable<NotificationsRoute> { backStackEntry ->
+            NotificationsScreen(
                 onBack = { popBack(backStackEntry) },
                 modifier = modifier
             )
