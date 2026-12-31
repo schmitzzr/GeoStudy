@@ -20,13 +20,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.schmitzzr.geostudy.presentation.R
 import com.schmitzzr.geostudy.presentation.ui.ArrowDropUpIcon
 import com.schmitzzr.geostudy.presentation.ui.ArrowDropdownIcon
-
-private val DropdownWidth = 150.dp // TODO:  change to dimension resource
 
 @Composable
 fun <T> DropdownListItem(
@@ -47,7 +47,7 @@ fun <T> DropdownListItem(
         trailingContent = {
             Box(
                 modifier = Modifier
-                    .width(DropdownWidth)
+                    .width(dimensionResource(R.dimen.dropdown_width))
                     .border(1.dp, MaterialTheme.colorScheme.onBackground)
             ) {
                 TextButton(
@@ -73,7 +73,7 @@ fun <T> DropdownListItem(
                     expanded = menuExpanded,
                     onDismissRequest = { menuExpanded = false },
                     modifier = Modifier
-                        .width(DropdownWidth)
+                        .width(dimensionResource(R.dimen.dropdown_width))
                         .heightIn(max = 320.dp)
                 ) {
                     options.forEach { option ->
